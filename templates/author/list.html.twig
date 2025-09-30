@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Authors List</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .author { border: 1px solid #ddd; margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .author img { width: 100px; height: auto; float: left; margin-right: 10px; }
+        .details { color: blue; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Authors List</h1>
+
+    {% if authors is empty %}
+        <p>No authors found.</p>
+    {% else %}
+        <p>Total authors: {{ authors|length }}</p>
+
+        {% set total_books = 0 %}
+        {% for author in authors %}
+            {% set total_books = total_books + author.nb_books %}
+            
+            <div class="author">
+                <img src="{{ asset(author.picture) }}" alt="{{ author.username }}" />
+                <h3>{{ author.username|upper }}</h3>
+                <p>Email: {{ author.email }}</p>
+                <p>Books: {{ author.nb_books }}</p>
+                <a href="{{ path('app_show_author', {'name': author.username|lower|replace({' ': '_'})}) }}" class="details">Details</a>
+            </div>
+        {% endfor %}
+
+        <p><strong>Total number of books: {{ total_books }}</strong></p>
+    {% endif %}
+</body>
+</html>
